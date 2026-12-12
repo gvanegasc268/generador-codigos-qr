@@ -1,0 +1,9 @@
+nombre;correo;telefono;ciudad
+Laura Gómez;laura.gomez@example.com;3000000001;Bogotá
+Andrés Ríos;andres.rios@example.com;3000000002;Medellín
+Camila Torres;camila.torres@example.com;3000000003;Cali
+Julián Pérez;julian.perez@example.com;3000000004;Manizales
+Valentina Ruiz;valentina.ruiz@example.com;3000000005;Pereira
+Santiago Mora;santiago.mora@example.com;3000000006;Bucaramanga
+Laura Gómez;LAURA.GOMEZ@example.com;3000000001;Bogotá
+Daniela Castro;;3000000008;Armenia

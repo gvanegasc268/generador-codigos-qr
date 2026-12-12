@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Generador de códigos únicos con QR · Gonzalo Vanegas</title>
+  <meta name="description" content="Genera códigos únicos con dígito de control y su QR a partir de una lista, y valida cualquier código desde el navegador.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f766e'/%3E%3Cpath d='M8 8h6v6H8zM18 8h6v6h-6zM8 18h6v6H8zM18 18h2v2h-2zM22 22h2v2h-2zM18 22h2v2h-2zM22 18h2v2h-2z' fill='white'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <header class="cabecera">
+    <div class="contenedor cabecera__fila">
+      <a class="marca" href="https://gvanegasc268.github.io/">Gonzalo Vanegas</a>
+      <a class="enlace-repo" href="https://github.com/gvanegasc268/generador-codigos-qr">Código en GitHub</a>
+    </div>
+  </header>
+
+  <main class="contenedor">
+    <section class="intro">
+      <p class="etiqueta">Automatización · Python + JavaScript</p>
+      <h1>Códigos únicos con QR</h1>
+      <p class="intro__texto">
+        Pega una lista de personas y obtén un código irrepetible por cada una, con su QR listo para imprimir o enviar.
+        Cada código lleva un dígito de control: un error al digitarlo se detecta al instante, sin consultar ninguna base de datos.
+      </p>
+    </section>
+
+    <div class="pestanas" role="tablist" aria-label="Modo">
+      <button class="pestana" role="tab" id="tab-generar" aria-controls="panel-generar" aria-selected="true">Generar</button>
+      <button class="pestana" role="tab" id="tab-validar" aria-controls="panel-validar" aria-selected="false">Validar</button>
+    </div>
+
+    <section class="panel" role="tabpanel" id="panel-generar" aria-labelledby="tab-generar">
+      <form id="form-generar" class="formulario" novalidate>
+        <div class="campo campo--corto">
+          <label for="prefijo">Prefijo</label>
+          <input id="prefijo" name="prefijo" value="EVT" maxlength="6" autocomplete="off" spellcheck="false">
+          <small>De 2 a 6 letras o números.</small>
+        </div>
+        <div class="campo">
+          <label for="lista">Lista de personas</label>
+          <textarea id="lista" name="lista" rows="7" wrap="off" spellcheck="false">nombre;correo
+Laura Gómez;laura.gomez@example.com
+Andrés Ríos;andres.rios@example.com
+Camila Torres;camila.torres@example.com
+Julián Pérez;julian.perez@example.com</textarea>
+          <small>Una persona por línea: <code>nombre;correo</code>. También puedes <label class="enlace" for="archivo">cargar un CSV</label>.</small>
+          <input type="file" id="archivo" accept=".csv,text/csv" hidden>
+        </div>
+        <label class="casilla">
+          <input type="checkbox" id="qr-abre-validador" checked>
+          Al escanear el QR se abre esta página y valida el código
+        </label>
+        <p class="aviso" id="aviso-generar" role="alert" hidden></p>
+        <div class="acciones">
+          <button type="submit" class="boton boton--principal">Generar códigos</button>
+        </div>
+      </form>
+
+      <div id="resultado" hidden>
+        <div class="resumen" id="resumen"></div>
+        <div class="acciones acciones--fin">
+          <button type="button" class="boton" id="descargar-csv">Descargar CSV</button>
+        </div>
+        <div class="tabla-contenedor">
+          <table class="tabla">
+            <thead>
+              <tr><th>#</th><th>Nombre</th><th>Correo</th><th>Código</th><th>QR</th><th><span class="oculto">Acción</span></th></tr>
+            </thead>
+            <tbody id="filas"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" role="tabpanel" id="panel-validar" aria-labelledby="tab-validar" hidden>
+      <form id="form-validar" class="formulario" novalidate>
+        <div class="campo">
+          <label for="codigo">Código</label>
+          <input id="codigo" class="entrada-codigo" placeholder="EVT-XXXXX-XXXXX" autocomplete="off" spellcheck="false">
+          <small>Tolera minúsculas, espacios y las confusiones típicas al leer: O por 0, I o L por 1.</small>
+        </div>
+        <div class="acciones">
+          <button type="submit" class="boton boton--principal">Validar</button>
+        </div>
+      </form>
+      <div id="veredicto" class="veredicto" role="status" aria-live="polite" hidden></div>
+    </section>
+
+    <section class="detalles">
+      <h2>Cómo funciona</h2>
+      <div class="rejilla">
+        <article>
+          <h3>Formato legible</h3>
+          <p><code>EVT-7K3M9-QXAZR</code>: prefijo, 9 caracteres aleatorios y un dígito de control. El alfabeto Crockford Base32 no usa I, L, O ni U, así que no hay confusiones al leerlo o dictarlo.</p>
+        </article>
+        <article>
+          <h3>Dígito de control</h3>
+          <p>Luhn mod 32: detecta cualquier carácter mal escrito y casi todas las transposiciones de dos caracteres vecinos antes de ir a la base de datos.</p>
+        </article>
+        <article>
+          <h3>Únicos de verdad</h3>
+          <p>Azar criptográfico (<code>crypto.getRandomValues</code> y <code>secrets</code> en Python) y comparación contra los códigos ya emitidos. Volver a procesar la lista no cambia los códigos de quien ya tenía uno.</p>
+        </article>
+      </div>
+      <p class="nota">Esta página valida el formato y el dígito de control. La versión de línea de comandos en Python confirma además que el código esté en el registro de emitidos.</p>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor">Gonzalo Vanegas · <a href="https://github.com/gvanegasc268">github.com/gvanegasc268</a></div>
+  </footer>
+
+  <script src="vendor/qrcode.js"></script>
+  <script src="codigo.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

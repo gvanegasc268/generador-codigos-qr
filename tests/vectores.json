@@ -1,0 +1,110 @@
+[
+  {
+    "codigo": "EVT-7M6ET-ZWF08",
+    "valido": true
+  },
+  {
+    "codigo": "EVT-7M6ET-ZWF02",
+    "valido": false
+  },
+  {
+    "codigo": "EVT-M76ET-ZWF08",
+    "valido": false
+  },
+  {
+    "codigo": "EVT-7J6W0-ZMDSG",
+    "valido": true
+  },
+  {
+    "codigo": "EVT-7J6WC-ZMDSG",
+    "valido": false
+  },
+  {
+    "codigo": "EVT-J76W0-ZMDSG",
+    "valido": false
+  },
+  {
+    "codigo": "EVT-PR4N5-JJX9E",
+    "valido": true
+  },
+  {
+    "codigo": "EVT-PR4N5-JJX99",
+    "valido": false
+  },
+  {
+    "codigo": "EVT-RP4N5-JJX9E",
+    "valido": false
+  },
+  {
+    "codigo": "PROMO-1QQXV-5SZ7Z",
+    "valido": true
+  },
+  {
+    "codigo": "PROMO-1QQXV-5GZ7Z",
+    "valido": false
+  },
+  {
+    "codigo": "PROMO-Q1QXV-5SZ7Z",
+    "valido": false
+  },
+  {
+    "codigo": "PROMO-ZSGTY-1E835",
+    "valido": true
+  },
+  {
+    "codigo": "PROMO-ZSGTY-1E8X5",
+    "valido": false
+  },
+  {
+    "codigo": "PROMO-SZGTY-1E835",
+    "valido": false
+  },
+  {
+    "codigo": "PROMO-6VY9Y-E7XY0",
+    "valido": true
+  },
+  {
+    "codigo": "PROMO-6VY9Y-E7X80",
+    "valido": false
+  },
+  {
+    "codigo": "PROMO-V6Y9Y-E7XY0",
+    "valido": false
+  },
+  {
+    "codigo": "TK26-SKYSV-CJH0B",
+    "valido": true
+  },
+  {
+    "codigo": "TK26-4KYSV-CJH0B",
+    "valido": false
+  },
+  {
+    "codigo": "TK26-KSYSV-CJH0B",
+    "valido": false
+  },
+  {
+    "codigo": "TK26-XZQCG-ZXZVT",
+    "valido": true
+  },
+  {
+    "codigo": "TK26-XZQCG-ZXZNT",
+    "valido": false
+  },
+  {
+    "codigo": "TK26-ZXQCG-ZXZVT",
+    "valido": false
+  },
+  {
+    "codigo": "TK26-2JMX6-WGWB9",
+    "valido": true
+  },
+  {
+    "codigo": "TK26-2JMX6-WVWB9",
+    "valido": false
+  },
+  {
+    "codigo": "TK26-J2MX6-WGWB9",
+    "valido": false
+  }
+]
