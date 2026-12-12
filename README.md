@@ -60,7 +60,7 @@ Filas repetidas (omitidas): 8
 Y al validar:
 
 ```
-VÁLIDO · EVT-8QZVA-9DYEE emitido el 2026-12-12T01:19:13Z para laura.gomez@example.com
+VÁLIDO · EVT-8QZVA-9DYEE emitido el <fecha y hora UTC> para laura.gomez@example.com
 NO VÁLIDO · El dígito de control no coincide: hay un carácter mal escrito.
 ```
 
