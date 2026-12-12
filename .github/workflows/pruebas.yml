@@ -17,4 +17,4 @@ jobs:
           node-version: "22"
       - run: pip install -r requirements-dev.txt
       - run: python -m pytest -q tests
-      - run: node --test tests/
+      - run: node --test tests/codigo.test.mjs

@@ -99,7 +99,7 @@ tests/        pytest + node:test con vectores compartidos
 ```bash
 pip install -r requirements-dev.txt
 python -m pytest -q tests     # 55 pruebas
-node --test tests/            # versión web
+node --test tests/codigo.test.mjs  # versión web
 ```
 
 Incluyen: 20.000 códigos generados sin repetidos, detección de cualquier error en un carácter en cada posición, corrección de lecturas equivocadas, idempotencia entre corridas, lectura de Excel y la compatibilidad entre Python y JavaScript.

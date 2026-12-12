@@ -1,5 +1,5 @@
 // Pruebas de la versión web con los mismos vectores que usa pytest.
-// Ejecutar con: node --test tests/
+// Ejecutar con: node --test tests/codigo.test.mjs
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
